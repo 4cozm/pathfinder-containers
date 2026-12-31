@@ -1,4 +1,5 @@
-FROM ghcr.io/goryn-clade/pathfinder:latest
+# 버전 고정 필수: latest 는 3.x(Alpine 3.24 / PHP 8.5)로 바뀌어 php7 기반인 이 빌드와 호환되지 않음
+FROM ghcr.io/goryn-clade/pathfinder:pathfinder-2.2.4@sha256:1014a56b22cce632c6815f9ab0f24465fa77d01aec39aad0f48146507bc3449b
 
 # 로컬 composer.lock 기준으로 vendor 갱신 (베이스 이미지 vendor만 쓰면 DT_JSON 등 누락 가능)
 # pws.ps1/루트 빌드용. 수동 빌드는 pathfinder.Dockerfile에서 동일 DT_JSON 패치 적용함.
